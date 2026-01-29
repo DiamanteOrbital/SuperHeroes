@@ -1,0 +1,207 @@
+/* Estilos do cabeçalho */
+
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--font-size-4);
+  padding: var(--font-size-1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--font-size-2);
+  background: var(--color-2);
+  box-shadow: 0 0 .5rem var(--color-2);
+  z-index: 100;
+}
+
+#header a h1 {
+  font-family: var(--font-family-1);
+  text-transform: uppercase;
+}
+
+#header a:hover h1 {
+  animation: animeLogo 1s ease-in-out;
+}
+
+#header a h1 span {
+  font-size: var(--font-size-1-5);
+  color: var(--color-4);
+  transition: var(--transition-1);
+}
+
+#header a h1 span strong {
+  font-size: var(--font-size-2);
+}
+
+#header a:hover h1 span,
+#header a h1 span:last-of-type {
+  color: var(--color-5);
+}
+
+#header a:hover h1 span:last-of-type {
+  color: var(--color-4);
+}
+
+#nav {
+  position: absolute;
+  top: var(--font-size-4);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--font-size-4));
+  padding: var(--font-size-2-5) var(--font-size-1);
+  display: flex;
+  flex-direction: row-reverse;
+  gap: var(--font-size-2-5);
+  transition: var(--transition-2);
+  overflow: hidden !important;
+  pointer-events: none;
+  transform: scale(0);
+  visibility: hidden;
+  z-index: -1;
+}
+
+#nav.active {
+  pointer-events: all;
+  transform: scale(1);
+  visibility: visible;
+}
+
+#menu {
+  width: var(--font-size-20);
+  height: 100%;
+  padding: var(--font-size-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--font-size-1);
+  background: var(--color-transparent-1);
+  border-radius: var(--font-size-0-5);
+  overflow-y: auto;
+}
+
+#menu::-webkit-scrollbar {
+  width: var(--font-size-0-5);
+  background: transparent;
+}
+
+#menu::-webkit-scrollbar-thumb {
+  background: var(--color-4);
+  border-radius: var(--font-size-0-5) 0 0 var(--font-size-0-5);
+  box-shadow: 0 0 .15rem var(--color-5);
+  cursor: var(--cursor-1);
+}
+
+#menu::-webkit-scrollbar-button {
+  height: var(--font-size-0-5);
+  background: transparent;
+}
+
+#menu .nav-link a {
+  position: relative;
+  padding: 0 var(--font-size-1);
+}
+
+#menu .nav-link.active a,
+#menu .nav-link:hover a {
+  color: var(--color-5);
+}
+
+#menu .nav-link.active a::after {
+  content: "";
+  position: absolute;
+  top: var(--font-size-0-4);
+  left: var(--font-size-0-25);
+  width: var(--font-size-0-3);
+  height: var(--font-size-0-3);
+  background: var(--color-4);
+  transform: rotate(-45deg);
+}
+
+#nav .text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--font-size-0-5);
+  text-transform: uppercase;
+}
+
+#nav .text h3 {
+  font-size: var(--font-size-1-25);
+  color: var(--color-4);
+  animation: animeTextNav 3s ease-in-out alternate infinite;
+}
+
+#nav .text h4 {
+  font-size: var(--font-size-1);
+  color: var(--color-5);
+  animation: animeTextNav 3s ease-in-out alternate-reverse infinite;
+}
+
+#header .controls {
+  display: flex;
+  align-items: center;
+  gap: var(--font-size-0-5);
+}
+
+#btn-music,
+#btn-menu {
+  background: var(--color-1);
+  border-top: solid var(--font-size-0-1) var(--color-4);
+  border-left: solid var(--font-size-0-1) var(--color-4);
+  border-right: solid var(--font-size-0-1) var(--color-5);
+  border-bottom: solid var(--font-size-0-1) var(--color-5);
+  box-shadow: 0 0 .25rem var(--color-5);
+}
+
+#btn-music {
+  width: var(--font-size-2);
+  height: var(--font-size-1-5);
+  padding: var(--font-size-0-25);
+  border-left: solid var(--font-size-0-25) var(--color-4);
+  border-radius: 50% 10% 10% 50%;
+}
+
+#btn-menu {
+  width: var(--font-size-3);
+  height: var(--font-size-2-5);
+  padding: var(--font-size-0-5);
+  border-right: solid var(--font-size-0-5) var(--color-5);
+  border-radius: 10% 50% 50% 10%;
+}
+
+#btn-music:hover,
+#btn-menu:hover {
+  transform: rotate(180deg);
+  box-shadow: 0 0 .7rem var(--color-5);
+}
+
+#btn-music img,
+#btn-menu img {
+  object-fit: contain;
+  transition: var(--transition-1);
+}
+
+#btn-music img:nth-of-type(1),
+#btn-music.active img:nth-of-type(2),
+#btn-menu img:nth-of-type(2),
+#btn-menu.active img:nth-of-type(1) {
+  display: none;
+}
+
+#btn-music.active img:nth-of-type(1),
+#btn-menu.active img:nth-of-type(2) {
+  display: flex;
+}
+
+/* Responsivo */
+@media screen and (max-width: 600px) {
+  #menu {
+    width: 100%;
+  }
+  #nav .text {
+    display: none;
+  }
+}

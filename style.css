@@ -1,0 +1,7 @@
+/* Importação de estilos */
+
+@import "./css/root.css";
+@import "./css/animation.css";
+@import "./css/global.css";
+@import "./css/header.css";
+@import "./css/section.css";
